@@ -1,0 +1,14 @@
+test-example.org
+  h_76dde7977e1f21 215
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "10.11.1",
+  "base_commit_sha": "f0344cb81c99c45ad1340f5080d4cc3f7907ae8b",
+  "prompts": {},
+  "humans": {
+    "h_76dde7977e1f21": {
+      "author": "xuchengpeng <chuckxcp@qq.com>"
+    }
+  }
+}
