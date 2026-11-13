@@ -212,7 +212,7 @@ flowchart LR
 
 Uses =:mermaid-config-file= to disable HTML labels, ensuring text renders in Emacs.
 
-#+begin_src mermaid :file test-svg-emacs.svg :mermaid-config-file "mermaid-config-emacs.json"
+#+begin_src mermaid :file test-svg-emacs.svg :mermaid-config-file "mermaid-config.json"
 flowchart LR
     A[Start] --> B[End]
 #+end_src
