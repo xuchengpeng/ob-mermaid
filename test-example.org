@@ -4,11 +4,14 @@
 
 * ob-mermaid Test Examples
 
-This file contains various mermaid diagram examples to test the ob-mermaid package functionality.
+This file contains various mermaid diagram examples to test the ob-mermaid package functionality
+with the Mermaid v13 CLI (`mermaid').
+
+Output formats are limited to =svg= (default) and =ascii=.
 
 ** Basic Sequence Diagram
 
-#+begin_src mermaid :file test-sequence.png
+#+begin_src mermaid :file test-sequence.svg
 sequenceDiagram
     participant A as Alice
     participant B as Bob
@@ -17,11 +20,11 @@ sequenceDiagram
 #+end_src
 
 #+RESULTS:
-[[file:test-sequence.png]]
+[[file:test-sequence.svg]]
 
 ** Flowchart
 
-#+begin_src mermaid :file test-flowchart.png
+#+begin_src mermaid :file test-flowchart.svg
 flowchart TD
     A[Start] --> B{Is it?}
     B -->|Yes| C[OK]
@@ -31,7 +34,7 @@ flowchart TD
 #+end_src
 
 #+RESULTS:
-[[file:test-flowchart.png]]
+[[file:test-flowchart.svg]]
 
 ** Class Diagram
 
@@ -54,7 +57,7 @@ classDiagram
 
 ** Gantt Chart
 
-#+begin_src mermaid :file test-gantt.png
+#+begin_src mermaid :file test-gantt.svg
 gantt
     title Development Schedule
     dateFormat  YYYY-MM-DD
@@ -67,11 +70,11 @@ gantt
 #+end_src
 
 #+RESULTS:
-[[file:test-gantt.png]]
+[[file:test-gantt.svg]]
 
 ** Git Graph
 
-#+begin_src mermaid :file test-git.png
+#+begin_src mermaid :file test-git.svg
 gitGraph
     commit
     commit
@@ -85,35 +88,39 @@ gitGraph
 #+end_src
 
 #+RESULTS:
-[[file:test-git.png]]
+[[file:test-git.svg]]
 
-** With Theme and Styling Options
+** With Theme
 
-#+begin_src mermaid :file test-themed.png :theme dark :background-color transparent :size 800
+#+begin_src mermaid :file test-themed.svg
+---
+config:
+  theme: dark
+---
 flowchart LR
-    A[Dark Theme] --> B[Transparent Background]
-    B --> C[Custom Size]
+    A[Dark Theme] --> B[Second Node]
+    B --> C[Third Node]
     C --> A
 #+end_src
 
 #+RESULTS:
-[[file:test-themed.png]]
+[[file:test-themed.svg]]
 
-** With Scale Option
+** Pie Chart
 
-#+begin_src mermaid :file test-scaled.png :scale 0.8
-pie title Scaled Diagram
+#+begin_src mermaid :file test-pie.svg
+pie title Pet Survey
     "A" : 42.96
     "B" : 50.05
     "C" : 6.99
 #+end_src
 
 #+RESULTS:
-[[file:test-scaled.png]]
+[[file:test-pie.svg]]
 
-** PDF Output Test
+** Mindmap
 
-#+begin_src mermaid :file test-output.pdf
+#+begin_src mermaid :file test-mindmap.svg
 mindmap
   root((Test))
     Feature A
@@ -125,11 +132,11 @@ mindmap
 #+end_src
 
 #+RESULTS:
-[[file:test-output.pdf]]
+[[file:test-mindmap.svg]]
 
 ** User Journey
 
-#+begin_src mermaid :file test-journey.png
+#+begin_src mermaid :file test-journey.svg
 journey
     title My working day
     section Go to work
@@ -142,7 +149,7 @@ journey
 #+end_src
 
 #+RESULTS:
-[[file:test-journey.png]]
+[[file:test-journey.svg]]
 
 ** State Diagram
 
@@ -159,23 +166,19 @@ stateDiagram-v2
 #+RESULTS:
 [[file:test-state.svg]]
 
-*** Basic :cmdline with PDF paper format
+** ASCII Output
 
-#+begin_src mermaid :file test-pdf-paper-format.pdf :pdf-paper-format A4
-graph TD
-    A[Start] --> B{Decision}
-    B -->|Yes| C[Action 1]
-    B -->|No| D[Action 2]
-    C --> E[End]
-    D --> E
+#+begin_src mermaid :file test-ascii.txt :format ascii :charset ascii :color never :width 60
+flowchart LR
+    A[Start] --> B[End]
 #+end_src
 
 #+RESULTS:
-[[file:test-pdf-paper-format.pdf]]
+[[file:test-ascii.txt]]
 
-*** :cmdline with multiple arguments
+** :cmdline with multiple arguments
 
-#+begin_src mermaid :file test-cmdline-multiple.png :cmdline "--scale 1.5 --theme dark"
+#+begin_src mermaid :file test-cmdline-multiple.txt :format ascii :cmdline "--charset ascii --color never --width 50"
 sequenceDiagram
     participant A as Alice
     participant B as Bob
@@ -184,11 +187,15 @@ sequenceDiagram
 #+end_src
 
 #+RESULTS:
-[[file:test-cmdline-multiple.png]]
+[[file:test-cmdline-multiple.txt]]
 
-*** :cmdline combined with existing parameters
+** :cmdline combined with existing parameters
 
-#+begin_src mermaid :file test-cmdline-combined.svg :theme forest :cmdline "--backgroundColor white"
+#+begin_src mermaid :file test-cmdline-combined.svg :cmdline "--warnings"
+---
+config:
+  theme: forest
+---
 pie title Pet Survey
     "Dogs" : 42.96
     "Cats" : 50.05
@@ -198,33 +205,40 @@ pie title Pet Survey
 #+RESULTS:
 [[file:test-cmdline-combined.svg]]
 
-*** Empty :cmdline (should work without issues)
+** Empty :cmdline (should work without issues)
 
-#+begin_src mermaid :file test-cmdline-empty.png :cmdline ""
+#+begin_src mermaid :file test-cmdline-empty.svg :cmdline ""
 flowchart LR
     A --> B --> C
 #+end_src
 
 #+RESULTS:
-[[file:test-cmdline-empty.png]]
+[[file:test-cmdline-empty.svg]]
 
-** SVG with Config File (for Emacs text rendering)
+** SVG with Frontmatter Config
 
-Uses =:mermaid-config-file= to disable HTML labels, ensuring text renders in Emacs.
+Uses Mermaid frontmatter config directly in the source block.
 
-#+begin_src mermaid :file test-svg-emacs.svg :mermaid-config-file "mermaid-config.json"
+#+begin_src mermaid :file test-svg-frontmatter.svg
+---
+title: Order Pipeline
+config:
+  theme: neutral
+  flowchart:
+    curve: monotoneX
+---
 flowchart LR
-    A[Start] --> B[End]
+    Cart --> Validate --> Charge --> Ship
 #+end_src
 
 #+RESULTS:
-[[file:test-svg-emacs.svg]]
+[[file:test-svg-frontmatter.svg]]
 
 ** STDIN Piping with Special Characters
 
 Tests that STDIN piping handles special shell characters correctly (quotes, ampersands, etc.)
 
-#+begin_src mermaid :file test-stdin-special-chars.png
+#+begin_src mermaid :file test-stdin-special-chars.svg
 flowchart TD
     A["User's Input"] --> B{"Is it valid?"}
     B -->|"Yes & proceed"| C["Process $data"]
@@ -233,7 +247,7 @@ flowchart TD
 #+end_src
 
 #+RESULTS:
-[[file:test-stdin-special-chars.png]]
+[[file:test-stdin-special-chars.svg]]
 
 * Testing Instructions
 
@@ -246,15 +260,15 @@ flowchart TD
 
 - Each code block should generate the specified output file
 - Files should be created in the current directory
-- Different formats (PNG, SVG, PDF) should all work
-- Theme and styling options should be applied correctly
+- Both SVG and ASCII formats should work
+- Theme and config options should be applied correctly
 - No errors should appear in the *Messages* buffer
 
 * Troubleshooting
 
 If you encounter issues:
 
-1. Check that =mmdc= is in your PATH: =M-x shell-command RET which mmdc=
+1. Check that =mermaid= is in your PATH: =M-x shell-command RET which mermaid=
 2. Verify =ob-mermaid-cli-path= is set correctly: =C-h v ob-mermaid-cli-path=
 3. Check the *Messages* buffer for error output
-4. Try running =mmdc --version= in a shell to verify installation
+4. Try running =mermaid --version= in a shell to verify installation
